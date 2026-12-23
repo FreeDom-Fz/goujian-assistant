@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="购件助手">
+
 # 购件助手 · Goujian Assistant
 
 > *「不打开 App，也知道东西到哪了。」*
