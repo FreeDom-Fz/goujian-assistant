@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="docs/images/app-icon.png" width="88" alt="购件助手">
-
 # 购件助手 · Goujian Assistant
 
 > *「不打开 App，也知道东西到哪了。」*
@@ -15,8 +13,6 @@
 **把购物平台的订单与物流放到一张表里，多账号切换，状态自动刷新。**<br>
 <sub>One inbox for every parcel. Android + Windows, built with Flutter.</sub>
 
-<img src="docs/images/promo-android.png" width="300" alt="Android 版"> <img src="docs/images/promo-windows.png" width="380" alt="Windows 版">
-
 </div>
 
 > ### ⚠️ 项目已归档，不再继续开发
@@ -24,7 +20,7 @@
 > 核心方案要么逆向电商 APP 原生接口，要么用 H5 网页接口，两条路线都做不到一劳永逸。平台会持续改签名算法、改接口地址、升级风控，上线后必须长期跟进适配，一旦停下功能就直接失效。
 >
 > **放弃原因：**
-> 1. **维护成本很高**——平台改签名/接口/鉴权时，要重新拓包、分析、逆向、改请求与解析，单次适配工作量不小。
+> 1. **维护成本很高**——平台改签名 / 接口 / 鉴权时，要重新抓包、分析、逆向、改请求与解析，单次适配工作量不小。
 > 2. **风控压力持续**——就算走原生接口，也存在验证码、账号风控、设备限制，需要不断跟进新增检测规则。
 > 3. **合规风险高**——绕过平台校验拉取订单物流，存在侵犯平台数据保护机制与个人信息相关的法律风险，不适合长期分发。
 > 4. **主动权不在自己手上**——平台一改，整个工具就瘫。
@@ -48,23 +44,18 @@
 
 ---
 
-## 界面
+## 界面结构
 
-<div align="center">
+四个主页面，手机与桌面端共用同一套信息架构，宽屏只重排不改结构：
 
-<img src="docs/images/home-mobile.png" width="200" alt="手机端首页"> <img src="docs/images/android-parse.png" width="200" alt="链接解析"> <img src="docs/images/android-downloads.png" width="200" alt="下载列表"> <img src="docs/images/android-settings.png" width="200" alt="设置">
+| 页面 | 里面有什么 |
+| --- | --- |
+| 首页 | 账号卡片（当前登录状态）+ 最近订单摘要 + 进入订单列表的入口 |
+| 订单 | 按 待付款 / 待发货 / 待收货 / 待评价 / 全部 分组，每条带物流状态 |
+| 物流详情 | 分状态的轨迹时间线（运输中 / 已签收 / 已入柜），支持下拉刷新 |
+| 设置 | 多账号管理、登录态检测、缓存与清空 |
 
-<sub>首页 ・ 链接识别 ・ 下载与订单 ・ 设置</sub>
-
-</div>
-
-<div align="center">
-
-<img src="docs/images/home-windows.png" width="380" alt="Windows 端首页"> <img src="docs/images/windows-parse.png" width="380" alt="Windows 端解析">
-
-<sub>Windows 端：同一套交互，宽屏重新排过</sub>
-
-</div>
+> **本仓库不含界面截图。** 早前放在 `docs/images/` 的截图来自上游项目，不是本项目自己的产物，已全部移除。想看图请自己构建后跑一遍——这是这个仓库唯一诚实的看图方式。
 
 ---
 
@@ -111,7 +102,7 @@ flutter build windows --release
 
 产物：`build/windows/x64/runner/Release/`
 
-> 改了代码想自己跑的话，先看 [docs/BUILDING.md](docs/BUILDING.md)；`config/*.example.json` 是配置模板，真实账号与密钥不入库。
+> 想自己跑先看 [docs/BUILDING.md](docs/BUILDING.md)；`config/*.example.json` 是配置模板，真实账号与密钥不入库。
 
 ---
 
@@ -121,11 +112,17 @@ flutter build windows --release
 
 ---
 
+## 致谢
+
+本项目基于 [文析助手 AsterLink](https://github.com/z7786/wenxi) 二次开发，感谢原作者的开源贡献。
+
+---
+
 <div align="center">
 
 **还做过的东西**
 
-[寻烬工具箱](https://github.com/FreeDom-Fz/xunji-toolbox-flutter) · [校园吸烟 AI 识别](https://github.com/FreeDom-Fz/Campus-Smoking-AI-Recognition-System) · [树莓派农业监测](https://github.com/FreeDom-Fz/Raspberry-dome)
+[寻烬工具箱](https://github.com/FreeDom-Fz/xunji-toolbox-flutter) · [校园吸烟 AI 识别](https://github.com/FreeDom-Fz/Campus-Smoking-AI-Recognition-System) · [树莓派农业监测](https://github.com/FreeDom-Fz/Raspberry-dome) · [全部仓库](https://github.com/FreeDom-Fz?tab=repositories)
 
 <sub>周玄 · 寻烬工作室 ｜ 基于 AsterLink 二次开发 ｜ AGPL-3.0</sub>
 
